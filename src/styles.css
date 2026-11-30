@@ -379,17 +379,6 @@ h2{font-size:clamp(34px,4vw,52px);letter-spacing:-2.2px;line-height:1.12;font-we
   .stats-strip-value{ font-size:16px; }
 }
 
-.signature{
-  margin-top:25px;
-  color:var(--blue);
-  font-size:14px;
-  font-weight:700;
-  letter-spacing:.2px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .services-section,.sectors-section{
   background: #161616;
   border-top:1px solid var(--line);
@@ -506,7 +495,7 @@ h2{font-size:clamp(34px,4vw,52px);letter-spacing:-2.2px;line-height:1.12;font-we
   display:flex;
   align-items:center;
   width:max-content;
-  animation:brand-marquee 32s linear infinite;
+  animation:brand-marquee 80s linear infinite;
 }
 .brands-marquee:hover .brands-track{ animation-play-state:paused; }
 .brands-track .brand-logo-item{ margin-right:72px; }
@@ -862,9 +851,6 @@ h2{font-size:clamp(34px,4vw,52px);letter-spacing:-2.2px;line-height:1.12;font-we
 
 /* Títulos: brillo suave en la palabra azul */
 h1 span, h2 span { text-shadow: 0 0 26px rgba(0, 102, 255, 0.45); }
-
-/* Firma "Ingeniería en cada detalle" con halo */
-.signature { text-shadow: 0 0 18px rgba(0, 102, 255, 0.45); }
 
 /* Etiquetas de sección con brillo fino */
 .eyebrow, .section-kicker { text-shadow: 0 0 14px rgba(0, 102, 255, 0.4); }
