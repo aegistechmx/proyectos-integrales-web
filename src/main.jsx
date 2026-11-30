@@ -323,7 +323,7 @@ const UI = {
     filterCommercial: "COMERCIAL / MIXTO",
     projectSuffix: "/ PROYECTO",
     experienceFootnote: "Los alcances descritos corresponden a la participación de Proyectos Integrales en cada contrato.",
-    portfolioTitle: "Currículum empresarial",
+    portfolioTitle: "Portafolio de proyectos",
     portfolioText: "Conoce nuestros servicios, normas y proyectos en un solo documento.",
     portfolioBtn: "Descargar portafolio (PDF)",
     brandsKicker: "ESTÁNDARES Y FABRICANTES HOMOLOGADOS",
@@ -358,7 +358,6 @@ const UI = {
     formSubject: "Solicitud de propuesta técnica",
     formBodyLabels: ["Nombre", "Empresa / Desarrollo", "Contacto"],
     contactCell: "Celular",
-    contactOffice: "Oficina",
     contactLocation: "Puerto Vallarta, Jalisco · Bahía de Banderas, Nayarit",
     whatsappAria: "Escríbenos por WhatsApp",
     lightboxClose: "Cerrar foto",
@@ -423,7 +422,7 @@ const UI = {
     filterCommercial: "COMMERCIAL / MIXED-USE",
     projectSuffix: "/ PROJECT",
     experienceFootnote: "The scopes described correspond to Proyectos Integrales' participation in each contract.",
-    portfolioTitle: "Corporate Profile",
+    portfolioTitle: "Project Portfolio",
     portfolioText: "See our services, standards and projects in a single document.",
     portfolioBtn: "Download portfolio (PDF)",
     brandsKicker: "APPROVED STANDARDS AND MANUFACTURERS",
@@ -458,7 +457,6 @@ const UI = {
     formSubject: "Technical proposal request",
     formBodyLabels: ["Name", "Company / Development", "Contact"],
     contactCell: "Mobile",
-    contactOffice: "Office",
     contactLocation: "Puerto Vallarta, Jalisco · Bahía de Banderas, Nayarit",
     whatsappAria: "Message us on WhatsApp",
     lightboxClose: "Close photo",
@@ -805,10 +803,12 @@ function App() {
                   <article className="service-card interactive-card" key={service.number}>
                     <div className="service-top">
                       <span>{service.number}</span>
-                      <Icon size={25} strokeWidth={1.5} className="card-icon" />
                     </div>
 
-                    <h3>{pick(service.title)}</h3>
+                    <div className="card-title">
+                      <Icon size={25} strokeWidth={1.5} className="card-icon" />
+                      <h3>{pick(service.title)}</h3>
+                    </div>
                     <p className="service-lead">{pick(service.lead)}</p>
 
                     <ul>
@@ -921,11 +921,10 @@ function App() {
               <span className="section-kicker" style={{ justifyContent: "center" }}>{t.brandsKicker}</span>
             </div>
             <div className="brands-grid">
-              <span className="brand-item">SQUARE D</span>
-              <span className="brand-item">VIAKON</span>
-              <span className="brand-item">CONDUMEX</span>
-              <span className="brand-item">SCHNEIDER ELECTRIC</span>
-              <span className="brand-item">ABB</span>
+              <img className="brand-logo-item" src="/logos/viakon.svg" alt="Viakon" />
+              <img className="brand-logo-item" src="/logos/condumex.svg" alt="Condumex" />
+              <img className="brand-logo-item" src="/logos/schneider-electric.svg" alt="Schneider Electric" />
+              <img className="brand-logo-item" src="/logos/abb.svg" alt="ABB" />
             </div>
           </div>
         </section>
@@ -958,9 +957,11 @@ function App() {
                   <article className="sector-card interactive-card" key={sector.number}>
                     <div className="sector-top">
                       <span>{sector.number}</span>
-                      <Icon size={24} strokeWidth={1.5} className="card-icon" />
                     </div>
-                    <h3>{pick(sector.title)}</h3>
+                    <div className="card-title">
+                      <Icon size={24} strokeWidth={1.5} className="card-icon" />
+                      <h3>{pick(sector.title)}</h3>
+                    </div>
                     <p>{pick(sector.description)}</p>
                   </article>
                 );
@@ -1068,10 +1069,6 @@ function App() {
               <a href="tel:+523222456322">
                 <Phone size={17} />
                 +52 322 245 6322 · {t.contactCell}
-              </a>
-              <a href="tel:+523222599687">
-                <Phone size={17} />
-                +52 322 259 9687 · {t.contactOffice}
               </a>
               <span>
                 <MapPin size={17} />
