@@ -14,6 +14,9 @@ export default defineConfig({
         // La página vive en sectores/index.html para que su URL
         // canónica en Cloudflare Pages sea /sectores/ (con barra final).
         sectores: resolve("sectores/index.html"),
+        // La página vive en experiencia/index.html para que su URL
+        // canónica en Cloudflare Pages sea /experiencia/ (con barra final).
+        experiencia: resolve("experiencia/index.html"),
       },
     },
   },
