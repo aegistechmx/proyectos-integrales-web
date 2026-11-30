@@ -120,7 +120,7 @@ function App() {
             </p>
 
             <div className="hero-actions">
-              <a className="button button-primary button-glow" href="#contacto">
+              <a className="button button-primary button-glow" href="/contacto/">
                 {t.heroCta}
                 <ArrowUpRight size={17} />
               </a>
@@ -272,7 +272,7 @@ function App() {
                     </div>
                     <p className="service-lead">{pick(service.lead)}</p>
 
-                    <a href="#contacto" aria-label={`${t.consultAria} ${pick(service.title)}`} className="card-arrow">
+                    <a href="/contacto/" aria-label={`${t.consultAria} ${pick(service.title)}`} className="card-arrow">
                       <ArrowUpRight size={19} />
                     </a>
                   </article>

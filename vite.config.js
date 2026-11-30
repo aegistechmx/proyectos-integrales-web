@@ -20,6 +20,9 @@ export default defineConfig({
         // La página vive en nosotros/index.html para que su URL
         // canónica en Cloudflare Pages sea /nosotros/ (con barra final).
         nosotros: resolve("nosotros/index.html"),
+        // La página vive en contacto/index.html para que su URL
+        // canónica en Cloudflare Pages sea /contacto/ (con barra final).
+        contacto: resolve("contacto/index.html"),
       },
     },
   },

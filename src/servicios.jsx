@@ -56,7 +56,7 @@ function ServiciosApp() {
                     </div>
                     <p className="service-lead">{pick(service.lead)}</p>
 
-                    <a href="/#contacto" aria-label={`${t.consultAria} ${pick(service.title)}`} className="card-arrow">
+                    <a href="/contacto/" aria-label={`${t.consultAria} ${pick(service.title)}`} className="card-arrow">
                       <ArrowUpRight size={19} />
                     </a>
                   </article>
