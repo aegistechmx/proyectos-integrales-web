@@ -278,7 +278,7 @@ const UI = {
     menuOpenLabel: "Abrir menú",
     menuCloseLabel: "Cerrar menú",
     langLabel: "Cambiar idioma",
-    heroEyebrow: "INGENIERÍA · CONSTRUCCIÓN · MANTENIMIENTO",
+    heroEyebrow: "COMPRENDER · RESOLVER · INTEGRAR · EJECUTAR",
     heroTitleA: "Ingeniería eléctrica que se convierte en",
     heroTitleB: "soluciones reales.",
     heroLead: "Desarrollamos soluciones eléctricas para proyectos residenciales, comerciales, turísticos e industriales. Integramos diseño, cálculo, suministro, instalación y mantenimiento con criterio técnico y atención personalizada.",
@@ -377,7 +377,7 @@ const UI = {
     menuOpenLabel: "Open menu",
     menuCloseLabel: "Close menu",
     langLabel: "Change language",
-    heroEyebrow: "ENGINEERING · CONSTRUCTION · MAINTENANCE",
+    heroEyebrow: "UNDERSTAND · SOLVE · INTEGRATE · EXECUTE",
     heroTitleA: "Electrical engineering that becomes",
     heroTitleB: "real solutions.",
     heroLead: "We develop electrical solutions for residential, commercial, tourism and industrial projects. We integrate design, calculation, supply, installation and maintenance with technical judgment and personal attention.",
@@ -1090,7 +1090,7 @@ function App() {
         </a>
 
         <span className="footer-motto">
-          ENGINEERING · CONSTRUCTION · MAINTENANCE
+          {t.heroEyebrow}
         </span>
 
         <span className="copyright">
