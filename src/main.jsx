@@ -170,6 +170,22 @@ function App() {
           </div>
         </section>
 
+        {/* FRANJA DE NÚMEROS */}
+        <div className="stats-strip">
+          <div className="stats-strip-item">
+            <span className="stats-strip-value"><CountUp value={30} /></span>
+            <span className="stats-strip-label">{t.dataExperience}</span>
+          </div>
+          <div className="stats-strip-item">
+            <span className="stats-strip-value"><CountUp value={157827} suffix=" m²" /></span>
+            <span className="stats-strip-label">{t.dataNorm}</span>
+          </div>
+          <div className="stats-strip-item">
+            <span className="stats-strip-value"><CountUp value={9} decimals={2} suffix=" MVA" /></span>
+            <span className="stats-strip-label">{t.dataSpecialty}</span>
+          </div>
+        </div>
+
         <div className="energy-divider" />
 
         {/* NOSOTROS (CON DATA CARDS ESTILO CUADRO DE MANDO) */}
