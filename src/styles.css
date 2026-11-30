@@ -455,17 +455,29 @@ h2{font-size:clamp(34px,4vw,52px);letter-spacing:-2.2px;line-height:1.12;font-we
 .experience-footnote{font-size:10px;line-height:1.8;color:#A6A606;margin:23px 0 0;max-width:850px}
 
 .brands-section{padding:50px 0;background:#0B0B0B}
-.brands-grid{
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:30px;
+/* Franja de marcas en movimiento: el riel lleva los logos dos veces para
+   un bucle sin salto (el desplazamiento es la mitad exacta del riel). */
+.brands-marquee{
+  overflow:hidden;
   opacity:0.65;
   filter:grayscale(100%);
   transition: filter 0.4s ease, opacity 0.4s ease;
+  mask-image:linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image:linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
-.brands-grid:hover{ filter:grayscale(0%); opacity:1; }
+.brands-marquee:hover{ filter:grayscale(0%); opacity:1; }
+.brands-track{
+  display:flex;
+  align-items:center;
+  width:max-content;
+  animation:brand-marquee 32s linear infinite;
+}
+.brands-marquee:hover .brands-track{ animation-play-state:paused; }
+.brands-track .brand-logo-item{ margin-right:72px; }
+@keyframes brand-marquee{ to{ transform:translateX(-50%); } }
+@media (prefers-reduced-motion: reduce){
+  .brands-track{ animation:none; }
+}
 .brand-logo-item{max-height:40px;max-width:200px;width:auto;height:auto;object-fit:contain}
 
 .sector-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
