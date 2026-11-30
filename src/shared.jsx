@@ -2,7 +2,7 @@
    idioma (localStorage pi-lang), barra de progreso de scroll, header,
    footer y flotante de WhatsApp. */
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, MessageCircle, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Sparkles } from "lucide-react";
 import { UI } from "./i18n.js";
 
 export const HOME_META = { title: "docTitle", description: "docDescription" };
@@ -117,71 +117,76 @@ export function useReveal(deps) {
 }
 
 /* Encabezado. page: "home" | "servicios" | "sectores" | "experiencia" | "nosotros" | "contacto".
-   Todos los enlaces del menú van a las páginas (/nosotros/, /servicios/, /experiencia/, /sectores/, /contacto/). */
+   Todos los enlaces del menú van a las páginas (/nosotros/, /servicios/, /experiencia/, /sectores/, /contacto/).
+   En el celular el menú es una barra deslizable (mobile-nav-strip) en vez de hamburguesa. */
 export function Header({ lang, setLang, t, page }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
   const home = page === "home";
   const brandHref = home ? "#inicio" : "/";
   const nav = ["/nosotros/", "/servicios/", "/experiencia/", "/sectores/", "/contacto/"];
   const ctaHref = "/contacto/";
+  const stripLinks = [{ href: "/", label: t.navHome }, ...nav.map((href, i) => ({ href, label: t.nav[i] }))];
+  const currentHref = home ? "/" : `/${page}/`;
 
   return (
-    <header className="topbar">
-      <a
-        className="brand"
-        href={brandHref}
-        aria-label={t.brandAria}
-        onClick={closeMenu}
-      >
-        <img src="/logo-pi.png" alt="Proyectos Integrales" className="brand-logo" />
-        <span className="brand-name">
-          PROYECTOS<br />INTEGRALES
-        </span>
-      </a>
+    <>
+      <header className="topbar">
+        <a
+          className="brand"
+          href={brandHref}
+          aria-label={t.brandAria}
+        >
+          <img src="/logo-pi.png" alt="Proyectos Integrales" className="brand-logo" />
+          <span className="brand-name">
+            PROYECTOS<br />INTEGRALES
+          </span>
+        </a>
 
-      <button
-        className="menu-toggle"
-        type="button"
-        aria-label={menuOpen ? t.menuCloseLabel : t.menuOpenLabel}
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen(!menuOpen)}
-      >
-        {menuOpen ? <X size={21} /> : <Menu size={21} />}
-      </button>
+        <nav
+          className="nav-links"
+          aria-label={t.navAria}
+        >
+          {nav.map((href, i) => (
+            <a key={href} href={href}>{t.nav[i]}</a>
+          ))}
+        </nav>
 
-      <nav
-        className={`nav-links ${menuOpen ? "is-open" : ""}`}
-        aria-label={t.navAria}
-      >
-        {nav.map((href, i) => (
-          <a key={href} href={href} onClick={closeMenu}>{t.nav[i]}</a>
+        <div className="lang-switch" role="group" aria-label={t.langLabel}>
+          <button
+            type="button"
+            className={lang === "es" ? "active" : ""}
+            aria-pressed={lang === "es"}
+            onClick={() => setLang("es")}
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            className={lang === "en" ? "active" : ""}
+            aria-pressed={lang === "en"}
+            onClick={() => setLang("en")}
+          >
+            EN
+          </button>
+        </div>
+
+        <a className="nav-cta button-glow" href={ctaHref}>
+          <Sparkles size={14} className="icon-pulse" /> {t.navCta} <ArrowUpRight size={16} />
+        </a>
+      </header>
+
+      <nav className="mobile-nav-strip" aria-label={t.navAria}>
+        {stripLinks.map(({ href, label }) => (
+          <a
+            key={href}
+            href={href}
+            className={href === currentHref ? "active" : ""}
+            aria-current={href === currentHref ? "page" : undefined}
+          >
+            {label}
+          </a>
         ))}
       </nav>
-
-      <div className="lang-switch" role="group" aria-label={t.langLabel}>
-        <button
-          type="button"
-          className={lang === "es" ? "active" : ""}
-          aria-pressed={lang === "es"}
-          onClick={() => setLang("es")}
-        >
-          ES
-        </button>
-        <button
-          type="button"
-          className={lang === "en" ? "active" : ""}
-          aria-pressed={lang === "en"}
-          onClick={() => setLang("en")}
-        >
-          EN
-        </button>
-      </div>
-
-      <a className="nav-cta button-glow" href={ctaHref}>
-        <Sparkles size={14} className="icon-pulse" /> {t.navCta} <ArrowUpRight size={16} />
-      </a>
-    </header>
+    </>
   );
 }
 

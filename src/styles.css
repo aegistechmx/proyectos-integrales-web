@@ -85,6 +85,7 @@ button{font:inherit}
 .brand-name { font-size: 11px; letter-spacing: 3.5px; line-height: 1.6; font-weight: 300; }
 
 .nav-links{display:flex;gap:25px;color:#A6A606;font-size:11px;font-weight:500}
+.mobile-nav-strip{display:none}
 .nav-links a { transition: color 0.25s ease, transform 0.25s ease; }
 .nav-links a:hover,.text-link:hover{ color:var(--blue); transform: translateY(-1px); }
 
@@ -149,8 +150,6 @@ button{font:inherit}
   transition: left 0.65s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .button-glow:hover::after { left: 140%; }
-
-.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--white);padding:9px;border-radius:3px}
 
 .brand-banner{max-width:1400px;margin:0 auto;background:#0B0B0B;border-bottom:1px solid var(--line);line-height:0}
 .brand-banner img{display:block;width:100%;height:auto;max-height:350px;object-fit:cover}
@@ -583,11 +582,13 @@ h2{font-size:clamp(34px,4vw,52px);letter-spacing:-2.2px;line-height:1.12;font-we
 }
 @media(max-width:760px){
   .topbar{height:74px;padding:0 20px}
-  .menu-toggle{display:inline-flex;align-items:center;justify-content:center;margin-left:auto}
   .nav-cta{display:none}
-  .nav-links{display:none;position:absolute;top:73px;left:0;right:0;padding:15px 22px 20px;background:#161616;border-bottom:1px solid var(--line);flex-direction:column;gap:0}
-  .nav-links.is-open{display:flex}
-  .nav-links a{padding:13px 0;font-size:12px;border-bottom:1px solid rgba(0,102,255,.1)}
+  .nav-links{display:none}
+  /* Barra de navegación deslizable solo en el celular: reemplaza a la hamburguesa. */
+  .mobile-nav-strip{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;position:sticky;top:74px;z-index:99;background:rgba(11,11,11,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:0 10px}
+  .mobile-nav-strip::-webkit-scrollbar{display:none}
+  .mobile-nav-strip a{flex-shrink:0;padding:13px 12px;font-size:12px;font-weight:500;color:#A6A606;white-space:nowrap;border-bottom:2px solid transparent}
+  .mobile-nav-strip a.active{color:var(--blue);border-bottom-color:var(--blue)}
   .brand-banner img{min-height:110px;object-fit:cover}
   .hero{display:block;padding:48px 20px 40px;min-height:auto}
   .hero-copy{padding-bottom:0}
