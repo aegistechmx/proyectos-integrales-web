@@ -207,7 +207,7 @@ const PROJECTS = [
     location: { es: "Punta de Mita · Nayarit", en: "Punta de Mita · Nayarit" },
     category: "comercial",
     scope: {
-      es: "Ingeniería de diseño eléctrica en media y baja tensión para complejo educativo.",
+      es: "Ingeniería de diseño eléctrico en media y baja tensión para complejo educativo.",
       en: "Medium- and low-voltage electrical design engineering for an educational complex."
     },
     capacity: {
@@ -259,8 +259,8 @@ const SECTORS = [
     number: "05",
     title: { es: "Hospitales", en: "Hospitals" },
     description: {
-      es: "Ingeniería eléctrica para hospitales, atendiendo sus necesidades de capacidad, seguridad y continuidad operativa.",
-      en: "Electrical engineering for hospitals, addressing their capacity, safety and operational continuity needs."
+      es: "Ingeniería eléctrica para hospitales, con sistemas eléctricos esenciales, respaldo de energía y continuidad operativa en áreas de atención al paciente.",
+      en: "Electrical engineering for hospitals, with essential electrical systems, backup power and operational continuity in patient care areas."
     }
   }
 ];
