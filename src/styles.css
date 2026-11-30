@@ -383,7 +383,7 @@ h2{font-size:clamp(34px,4vw,52px);letter-spacing:-2.2px;line-height:1.12;font-we
 }
 .interactive-card:hover::before {
   left: 100%;
-  transition: left 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: left 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .interactive-card:hover {
   transform: translateY(-6px);
