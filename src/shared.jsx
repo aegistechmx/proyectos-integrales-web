@@ -120,8 +120,8 @@ export function Header({ lang, setLang, t, page }) {
   const home = page === "home";
   const brandHref = home ? "#inicio" : "/";
   const nav = home
-    ? ["#nosotros", "/servicios/", "#experiencia", "#sectores", "#contacto"]
-    : ["/#nosotros", "/servicios/", "/#experiencia", "/#sectores", "/#contacto"];
+    ? ["#nosotros", "/servicios/", "#experiencia", "/servicios/#sectores", "#contacto"]
+    : ["/#nosotros", "/servicios/", "/#experiencia", "/servicios/#sectores", "/#contacto"];
   const ctaHref = home ? "#contacto" : "/#contacto";
 
   return (
