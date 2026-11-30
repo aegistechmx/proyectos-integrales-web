@@ -416,6 +416,13 @@ function App() {
                   <p>{t.step3Text}</p>
                 </div>
               </div>
+              <div className="method-step">
+                <span>04</span>
+                <div>
+                  <h3>{t.step4Title}</h3>
+                  <p>{t.step4Text}</p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
