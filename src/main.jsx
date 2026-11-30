@@ -26,7 +26,9 @@ const SERVICES = [
         "Ingeniería de subestaciones y sistemas de transformación",
         "Cálculo de sistemas de puesta a tierra y protección contra descargas atmosféricas",
         "Memorias técnicas, diagramas unifilares e ingeniería As-Built",
-        "Estudios de calidad de energía e iluminación"
+        "Estudios de calidad de la energía",
+        "Estudios de iluminación comercial e industrial",
+        "Proyectos fotovoltaicos"
       ],
       en: [
         "Medium- and low-voltage electrical projects",
@@ -34,7 +36,9 @@ const SERVICES = [
         "Substation and power transformation systems engineering",
         "Grounding systems and lightning protection design and calculation",
         "Technical reports, single-line diagrams and As-Built engineering",
-        "Power quality and lighting studies"
+        "Power quality studies",
+        "Commercial and industrial lighting studies",
+        "Photovoltaic projects"
       ]
     }
   },
@@ -102,6 +106,10 @@ const PROJECTS = [
     scope: {
       es: "Ingeniería de diseño eléctrico en media y baja tensión para villas residenciales.",
       en: "Medium- and low-voltage electrical design engineering for residential villas."
+    },
+    capacity: {
+      es: ["54 villas privadas"],
+      en: ["54 private villas"]
     }
   },
   {
@@ -115,13 +123,13 @@ const PROJECTS = [
       en: "Medium- and low-voltage electrical design engineering."
     },
     capacity: {
-      es: ["Servicio normal: 300 kVA", "Servicio de emergencia: 272 kVA"],
-      en: ["Normal service: 300 kVA", "Emergency service: 272 kVA"]
+      es: ["Superficie: 3,000 m²", "Servicio normal: 300 kVA", "Servicio de emergencia: 272 kVA"],
+      en: ["Area: 3,000 m²", "Normal service: 300 kVA", "Emergency service: 272 kVA"]
     }
   },
   {
     number: "03",
-    name: "Torres Designo",
+    name: "Torre Designo by Pininfarina",
     image: "/proyecto-designo.jpg",
     location: { es: "Huixquilucan · Estado de México", en: "Huixquilucan · State of Mexico" },
     category: "comercial",
@@ -130,8 +138,8 @@ const PROJECTS = [
       en: "As-Built electrical engineering in medium and low voltage, for UVIE review."
     },
     capacity: {
-      es: ["Servicio normal: 800 kVA", "Servicio de emergencia: 375 kVA"],
-      en: ["Normal service: 800 kVA", "Emergency service: 375 kVA"]
+      es: ["20 niveles + 5 sótanos", "Altura: 113 m", "Servicio normal: 800 kVA", "Servicio de emergencia: 375 kVA"],
+      en: ["20 floors + 5 basements", "Height: 113 m", "Normal service: 800 kVA", "Emergency service: 375 kVA"]
     }
   },
   {
@@ -145,8 +153,8 @@ const PROJECTS = [
       en: "Medium-voltage electrical engineering and infrastructure; unit price catalog."
     },
     capacity: {
-      es: ["Servicio normal: 9 MVA", "Servicio de emergencia: 5 MVA"],
-      en: ["Normal service: 9 MVA", "Emergency service: 5 MVA"]
+      es: ["40 niveles + 11 sótanos", "Altura: 220 m", "Superficie: 103,906 m²", "Servicio normal: 9.00 MVA", "Servicio de emergencia: 5.00 MVA"],
+      en: ["40 floors + 11 basements", "Height: 220 m", "Area: 103,906 m²", "Normal service: 9.00 MVA", "Emergency service: 5.00 MVA"]
     }
   },
   {
@@ -160,8 +168,8 @@ const PROJECTS = [
       en: "Medium- and low-voltage electrical design and infrastructure engineering."
     },
     capacity: {
-      es: ["Servicio normal: 850 kVA"],
-      en: ["Normal service: 850 kVA"]
+      es: ["89 lotes", "Superficie: 66,000 m²", "Servicio normal: 850 kVA"],
+      en: ["89 lots", "Area: 66,000 m²", "Normal service: 850 kVA"]
     }
   },
   {
@@ -175,8 +183,36 @@ const PROJECTS = [
       en: "Medium- and low-voltage electrical design engineering."
     },
     capacity: {
-      es: ["Servicio normal: 150 kVA", "Servicio de emergencia: 136 kVA"],
-      en: ["Normal service: 150 kVA", "Emergency service: 136 kVA"]
+      es: ["Superficie: 1,700 m²", "Seis habitaciones", "Servicio normal: 150 kVA", "Servicio de emergencia: 136 kVA"],
+      en: ["Area: 1,700 m²", "Six bedrooms", "Normal service: 150 kVA", "Emergency service: 136 kVA"]
+    }
+  },
+  {
+    number: "07",
+    name: "Montage Hotel Resort & Residences Santa María Bay",
+    location: { es: "Los Cabos · Baja California Sur", en: "Los Cabos · Baja California Sur" },
+    category: "comercial",
+    scope: {
+      es: "Ingeniería de diseño eléctrico en media y baja tensión para complejo turístico de lujo.",
+      en: "Medium- and low-voltage electrical design engineering for a luxury resort complex."
+    },
+    capacity: {
+      es: ["Superficie: 157,827 m²", "122 suites y 52 residencias", "Apertura: 2018"],
+      en: ["Area: 157,827 m²", "122 suites and 52 residences", "Opened: 2018"]
+    }
+  },
+  {
+    number: "08",
+    name: "Campus Punta Mita",
+    location: { es: "Punta de Mita · Nayarit", en: "Punta de Mita · Nayarit" },
+    category: "comercial",
+    scope: {
+      es: "Ingeniería de diseño eléctrica en media y baja tensión para complejo educativo.",
+      en: "Medium- and low-voltage electrical design engineering for an educational complex."
+    },
+    capacity: {
+      es: ["Superficie: 11,136.57 m²", "Servicio normal: 500 kVA", "Entregado: 25-05-2022"],
+      en: ["Area: 11,136.57 m²", "Normal service: 500 kVA", "Delivered: 25-05-2022"]
     }
   }
 ];
@@ -216,6 +252,15 @@ const SECTORS = [
     description: {
       es: "Ingeniería eléctrica para instalaciones industriales y comerciales, atendiendo sus necesidades de capacidad, seguridad y continuidad operativa.",
       en: "Electrical engineering for industrial and commercial facilities, addressing their capacity, safety and operational continuity needs."
+    }
+  },
+  {
+    icon: Activity,
+    number: "05",
+    title: { es: "Hospitales", en: "Hospitals" },
+    description: {
+      es: "Ingeniería eléctrica para hospitales, atendiendo sus necesidades de capacidad, seguridad y continuidad operativa.",
+      en: "Electrical engineering for hospitals, addressing their capacity, safety and operational continuity needs."
     }
   }
 ];
