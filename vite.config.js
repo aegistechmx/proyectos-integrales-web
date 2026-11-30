@@ -17,6 +17,9 @@ export default defineConfig({
         // La página vive en experiencia/index.html para que su URL
         // canónica en Cloudflare Pages sea /experiencia/ (con barra final).
         experiencia: resolve("experiencia/index.html"),
+        // La página vive en nosotros/index.html para que su URL
+        // canónica en Cloudflare Pages sea /nosotros/ (con barra final).
+        nosotros: resolve("nosotros/index.html"),
       },
     },
   },

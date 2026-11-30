@@ -9,6 +9,7 @@ export const HOME_META = { title: "docTitle", description: "docDescription" };
 export const SERVICIOS_META = { title: "servicesDocTitle", description: "servicesDocDescription" };
 export const SECTORES_META = { title: "sectorsDocTitle", description: "sectorsDocDescription" };
 export const EXPERIENCIA_META = { title: "experienciaDocTitle", description: "experienciaDocDescription" };
+export const NOSOTROS_META = { title: "nosotrosDocTitle", description: "nosotrosDocDescription" };
 
 export function useLang(metaKeys = HOME_META) {
   const [lang, setLang] = useState(() => {
@@ -114,16 +115,16 @@ export function useReveal(deps) {
   }, deps);
 }
 
-/* Encabezado. page: "home" | "servicios" | "sectores" | "experiencia". En inicio los enlaces son anchors;
-   en las demás páginas apuntan a las secciones de inicio (/#...) y a /servicios/, /sectores/ y /experiencia/. */
+/* Encabezado. page: "home" | "servicios" | "sectores" | "experiencia" | "nosotros". En inicio los enlaces son anchors;
+   en las demás páginas apuntan a las secciones de inicio (/#...) y a /nosotros/, /servicios/, /sectores/ y /experiencia/. */
 export function Header({ lang, setLang, t, page }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   const home = page === "home";
   const brandHref = home ? "#inicio" : "/";
   const nav = home
-    ? ["#nosotros", "/servicios/", "/experiencia/", "/sectores/", "#contacto"]
-    : ["/#nosotros", "/servicios/", "/experiencia/", "/sectores/", "/#contacto"];
+    ? ["/nosotros/", "/servicios/", "/experiencia/", "/sectores/", "#contacto"]
+    : ["/nosotros/", "/servicios/", "/experiencia/", "/sectores/", "/#contacto"];
   const ctaHref = home ? "#contacto" : "/#contacto";
 
   return (
