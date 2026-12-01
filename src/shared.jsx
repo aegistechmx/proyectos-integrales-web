@@ -7,7 +7,6 @@ import { UI } from "./i18n.js";
 
 export const HOME_META = { title: "docTitle", description: "docDescription" };
 export const SERVICIOS_META = { title: "servicesDocTitle", description: "servicesDocDescription" };
-export const SECTORES_META = { title: "sectorsDocTitle", description: "sectorsDocDescription" };
 export const EXPERIENCIA_META = { title: "experienciaDocTitle", description: "experienciaDocDescription" };
 export const NOSOTROS_META = { title: "nosotrosDocTitle", description: "nosotrosDocDescription" };
 export const CONTACTO_META = { title: "contactoDocTitle", description: "contactoDocDescription" };
@@ -77,9 +76,8 @@ export function useReveal(deps) {
       ".intro",
       ".section-heading",
       ".interactive-card",
-      ".method-step",
-      ".cta-content",
-      ".data-card"
+      ".method-strip-step",
+      ".cta-content"
     ];
 
     const elements = document.querySelectorAll(selectors.join(","));
@@ -116,13 +114,13 @@ export function useReveal(deps) {
   }, deps);
 }
 
-/* Encabezado. page: "home" | "servicios" | "sectores" | "experiencia" | "nosotros" | "contacto".
-   Todos los enlaces del menú van a las páginas (/nosotros/, /servicios/, /experiencia/, /sectores/, /contacto/).
+/* Encabezado. page: "home" | "servicios" | "experiencia" | "nosotros" | "contacto".
+   Todos los enlaces del menú van a las páginas (/nosotros/, /servicios/, /experiencia/, /contacto/).
    En el celular el menú es una barra deslizable (mobile-nav-strip) en vez de hamburguesa. */
 export function Header({ lang, setLang, t, page }) {
   const home = page === "home";
   const brandHref = home ? "#inicio" : "/";
-  const nav = ["/nosotros/", "/servicios/", "/experiencia/", "/sectores/", "/contacto/"];
+  const nav = ["/nosotros/", "/servicios/", "/experiencia/", "/contacto/"];
   const ctaHref = "/contacto/";
   const stripLinks = [{ href: "/", label: t.navHome }, ...nav.map((href, i) => ({ href, label: t.nav[i] }))];
   const currentHref = home ? "/" : `/${page}/`;

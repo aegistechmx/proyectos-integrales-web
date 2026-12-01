@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ArrowUpRight, Cpu, Activity,
+  ArrowUpRight, Cpu, Activity, Search, Calculator, Layers, ClipboardCheck,
   Globe, Award, ChevronDown
 } from "lucide-react";
 import "./styles.css";
@@ -9,46 +9,6 @@ import {
   useLang, useScrollProgress, useReveal,
   Header, Footer, WhatsAppFloat, ScrollProgress
 } from "./shared.jsx";
-
-/* Número que cuenta hacia arriba cuando entra en pantalla. */
-function CountUp({ value, decimals = 0, suffix = "" }) {
-  const ref = useRef(null);
-  const [display, setDisplay] = useState("0");
-  const format = (n) => n.toLocaleString("es-MX", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDisplay(format(value));
-      return;
-    }
-    const el = ref.current;
-    if (!el) return;
-    let raf;
-    let started = false;
-    const observer = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !started) {
-        started = true;
-        observer.disconnect();
-        const start = performance.now();
-        const duration = 1600;
-        const tick = (now) => {
-          const p = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          setDisplay(format(value * eased));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      }
-    }, { threshold: 0.4 });
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [value, decimals]);
-
-  return <span ref={ref}>{display}{suffix}</span>;
-}
 
 function App() {
   const { lang, setLang, t } = useLang();
@@ -136,21 +96,38 @@ function App() {
           </div>
         </section>
 
-        {/* FRANJA DE NÚMEROS */}
-        <div className="stats-strip">
-          <div className="stats-strip-item">
-            <span className="stats-strip-value"><CountUp value={30} /></span>
-            <span className="stats-strip-label">{t.dataExperience}</span>
+        {/* MÉTODO (TIRA ANIMADA) */}
+        <section className="method-strip">
+          <div className="section-wrap">
+            <span className="section-kicker" style={{ justifyContent: "center" }}>{t.methodStripKicker}</span>
+            <div className="method-strip-grid">
+              <div className="method-strip-step">
+                <span className="method-strip-num">01</span>
+                <Search size={20} className="icon-float" />
+                <h3>{t.step1Title}</h3>
+                <p>{t.step1Text}</p>
+              </div>
+              <div className="method-strip-step">
+                <span className="method-strip-num">02</span>
+                <Calculator size={20} className="icon-float" />
+                <h3>{t.step2Title}</h3>
+                <p>{t.step2Text}</p>
+              </div>
+              <div className="method-strip-step">
+                <span className="method-strip-num">03</span>
+                <Layers size={20} className="icon-float" />
+                <h3>{t.step3Title}</h3>
+                <p>{t.step3Text}</p>
+              </div>
+              <div className="method-strip-step">
+                <span className="method-strip-num">04</span>
+                <ClipboardCheck size={20} className="icon-float" />
+                <h3>{t.step4Title}</h3>
+                <p>{t.step4Text}</p>
+              </div>
+            </div>
           </div>
-          <div className="stats-strip-item">
-            <span className="stats-strip-value"><CountUp value={157827} suffix=" m²" /></span>
-            <span className="stats-strip-label">{t.dataNorm}</span>
-          </div>
-          <div className="stats-strip-item">
-            <span className="stats-strip-value"><CountUp value={9} decimals={2} suffix=" MVA" /></span>
-            <span className="stats-strip-label">{t.dataSpecialty}</span>
-          </div>
-        </div>
+        </section>
 
         <div className="energy-divider" />
 
