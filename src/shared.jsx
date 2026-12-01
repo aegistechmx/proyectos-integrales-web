@@ -77,7 +77,6 @@ export function useReveal(deps) {
       ".section-heading",
       ".interactive-card",
       ".philosophy-only",
-      ".method-flow-statement",
       ".brands-section",
       ".cta-content"
     ];

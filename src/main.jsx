@@ -123,7 +123,6 @@ function App() {
         <section className="method-flow" ref={flowRef}>
           <div className="section-wrap">
             <span className="section-kicker" style={{ justifyContent: "center" }}>{t.methodStripKicker}</span>
-            <p className="method-flow-statement">{t.methodFlowStatement}</p>
             <div className="method-flow-track">
               <div className="method-flow-line" aria-hidden="true">
                 <div className="method-flow-line-fill" />
