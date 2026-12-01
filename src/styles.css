@@ -476,8 +476,8 @@ h2{font-size:clamp(34px,4vw,52px);letter-spacing:-2.2px;line-height:1.12;font-we
 }
 .brand-logo-item{max-height:40px;max-width:200px;width:auto;height:auto;object-fit:contain}
 .brand-logo-item--large{max-height:56px}
-.hero-offer{margin-top:14px;font-size:.92rem;color:#c8d0da;max-width:520px}
-.review-scope{margin-top:10px;font-size:.92rem;color:#c8d0da;max-width:640px}
+.hero-offer{margin-top:14px;max-width:540px;color:#C0C0C0;line-height:1.85;font-size:14px;font-weight:400}
+.review-scope{margin-top:10px;max-width:500px;color:#C0C0C0;line-height:1.8;font-size:14px}
 
 .sector-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
 .sector-card{padding:24px 20px 26px;min-height:235px}
@@ -552,7 +552,7 @@ h2{font-size:clamp(34px,4vw,52px);letter-spacing:-2.2px;line-height:1.12;font-we
   .eyebrow .icon-spin-slow{display:none}
   .eyebrow-line{display:none}
   h2{font-size:30px;letter-spacing:-1.2px}
-  .hero-lead{font-size:13px}
+  .hero-lead,.hero-offer{font-size:13px}
   .hero-note{margin-top:26px}
   .hero-actions{gap:14px;margin-top:26px}
   .hero-actions .button{flex:1 1 200px}
