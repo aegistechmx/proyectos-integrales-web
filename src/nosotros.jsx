@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Activity, Layers, Sparkles } from "lucide-react";
+import { Activity, Layers } from "lucide-react";
 import "./styles.css";
 import {
   useLang, useScrollProgress, useReveal,
@@ -81,9 +81,6 @@ function NosotrosApp() {
                 <p>
                   {t.aboutP2}
                 </p>
-                <div className="signature">
-                  <Sparkles size={16} /> {t.signature}
-                </div>
               </div>
             </div>
 
