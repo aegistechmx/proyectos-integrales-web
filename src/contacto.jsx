@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import "./styles.css";
@@ -12,6 +12,13 @@ function ContactoApp() {
   const scrollProgress = useScrollProgress();
   const [form, setForm] = useState({ nombre: "", empresa: "", contacto: "", mensaje: "" });
   const [formStatus, setFormStatus] = useState("idle"); // idle | sending | sent | error
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tema") === "revision") {
+      setForm((prev) => (prev.mensaje ? prev : { ...prev, mensaje: t.reviewPrefill }));
+    }
+  }, []);
 
   const updateForm = (field) => (e) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));

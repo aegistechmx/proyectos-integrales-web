@@ -84,7 +84,7 @@ function App() {
             </p>
 
             <div className="hero-actions">
-              <a className="button button-primary button-glow" href="/contacto/">
+              <a className="button button-primary button-glow" href="/contacto/?tema=revision">
                 {t.heroCta}
                 <ArrowUpRight size={17} />
               </a>
@@ -93,6 +93,8 @@ function App() {
                 {t.heroSecondary} <ChevronDown size={14} className="icon-bounce" />
               </a>
             </div>
+
+            <p className="hero-offer">{t.heroOffer}</p>
 
             <div className="hero-note">
               <span className="status-dot" />
@@ -184,6 +186,18 @@ function App() {
                 <img className="brand-logo-item" src="/logos/prolec-ge.png" alt="" aria-hidden="true" />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* CONFIANZA */}
+        <section className="trust-section">
+          <div className="section-wrap">
+            <span className="section-kicker" style={{ justifyContent: "center" }}>{t.trustKicker}</span>
+            <div className="trust-names">
+              <span>NAUKA</span>
+              <span>MIKOH</span>
+            </div>
+            <p className="trust-note">{t.trustNote}</p>
           </div>
         </section>
 
