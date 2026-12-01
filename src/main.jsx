@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ArrowUpRight, Cpu, Activity, Search, Calculator, Layers, ClipboardCheck,
+  ArrowUpRight, Activity, Search, Calculator, Layers, ClipboardCheck,
   Globe, Award, ChevronDown
 } from "lucide-react";
 import "./styles.css";
@@ -52,11 +52,6 @@ function App() {
           <div className="hero-grid" />
 
           <div className="hero-copy">
-            <div className="eyebrow">
-              <span className="eyebrow-line" />
-              <Cpu size={14} className="icon-spin-slow" /> {t.heroEyebrow}
-            </div>
-
             <h1>
               {t.heroTitleA}{" "}
               <span>{t.heroTitleB}</span>

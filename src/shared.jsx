@@ -193,7 +193,7 @@ export function Footer({ t, page }) {
   return (
     <footer className="footer">
       <span className="footer-motto">
-        {t.heroEyebrow}
+        {t.footerMotto}
       </span>
 
       <span className="copyright">
