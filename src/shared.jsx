@@ -76,7 +76,6 @@ export function useReveal(deps) {
       ".intro",
       ".section-heading",
       ".interactive-card",
-      ".method-strip-step",
       ".cta-content"
     ];
 

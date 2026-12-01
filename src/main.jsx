@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight, Cpu, Activity, Search, Calculator, Layers, ClipboardCheck,
@@ -13,8 +13,31 @@ import {
 function App() {
   const { lang, setLang, t } = useLang();
   const scrollProgress = useScrollProgress();
+  const flowRef = useRef(null);
 
   useReveal([lang]);
+
+  /* El método se descubre en secuencia al entrar en pantalla: la línea
+     se dibuja, cada nodo se enciende en su turno y el pulso recorre el flujo. */
+  useEffect(() => {
+    const el = flowRef.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      el.classList.add("method-flow--live");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          el.classList.add("method-flow--live");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="site-shell">
@@ -96,34 +119,41 @@ function App() {
           </div>
         </section>
 
-        {/* MÉTODO (TIRA ANIMADA) */}
-        <section className="method-strip">
+        {/* MÉTODO: UN SOLO FLUJO */}
+        <section className="method-flow" ref={flowRef}>
           <div className="section-wrap">
             <span className="section-kicker" style={{ justifyContent: "center" }}>{t.methodStripKicker}</span>
-            <div className="method-strip-grid">
-              <div className="method-strip-step">
-                <span className="method-strip-num">01</span>
-                <Search size={20} className="icon-float" />
-                <h3>{t.step1Title}</h3>
-                <p>{t.step1Text}</p>
+            <p className="method-flow-statement">{t.methodFlowStatement}</p>
+            <div className="method-flow-track">
+              <div className="method-flow-line" aria-hidden="true">
+                <div className="method-flow-line-fill" />
+                <span className="method-flow-pulse" />
               </div>
-              <div className="method-strip-step">
-                <span className="method-strip-num">02</span>
-                <Calculator size={20} className="icon-float" />
-                <h3>{t.step2Title}</h3>
-                <p>{t.step2Text}</p>
-              </div>
-              <div className="method-strip-step">
-                <span className="method-strip-num">03</span>
-                <Layers size={20} className="icon-float" />
-                <h3>{t.step3Title}</h3>
-                <p>{t.step3Text}</p>
-              </div>
-              <div className="method-strip-step">
-                <span className="method-strip-num">04</span>
-                <ClipboardCheck size={20} className="icon-float" />
-                <h3>{t.step4Title}</h3>
-                <p>{t.step4Text}</p>
+              <div className="method-flow-steps">
+                <div className="method-flow-step">
+                  <span className="method-flow-num">01</span>
+                  <div className="method-flow-node"><Search size={20} className="icon-float" /></div>
+                  <h3>{t.step1Title}</h3>
+                  <p>{t.step1Text}</p>
+                </div>
+                <div className="method-flow-step">
+                  <span className="method-flow-num">02</span>
+                  <div className="method-flow-node"><Calculator size={20} className="icon-float" /></div>
+                  <h3>{t.step2Title}</h3>
+                  <p>{t.step2Text}</p>
+                </div>
+                <div className="method-flow-step">
+                  <span className="method-flow-num">03</span>
+                  <div className="method-flow-node"><Layers size={20} className="icon-float" /></div>
+                  <h3>{t.step3Title}</h3>
+                  <p>{t.step3Text}</p>
+                </div>
+                <div className="method-flow-step">
+                  <span className="method-flow-num">04</span>
+                  <div className="method-flow-node"><ClipboardCheck size={20} className="icon-float" /></div>
+                  <h3>{t.step4Title}</h3>
+                  <p>{t.step4Text}</p>
+                </div>
               </div>
             </div>
           </div>
