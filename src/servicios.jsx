@@ -1,6 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowUpRight, Cpu, Zap } from "lucide-react";
+import { ArrowUpRight, Cpu } from "lucide-react";
 import "./styles.css";
 import { SERVICES } from "./i18n.js";
 import {
@@ -62,11 +62,6 @@ function ServiciosApp() {
                   </article>
                 );
               })}
-            </div>
-
-            <div className="service-note">
-              <Zap size={17} className="icon-pulse" />
-              {t.serviceNote}
             </div>
 
           </div>
