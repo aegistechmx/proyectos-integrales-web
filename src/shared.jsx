@@ -81,7 +81,9 @@ export function useReveal(deps) {
       ".cta-content"
     ];
 
-    const elements = document.querySelectorAll(selectors.join(","));
+    const elements = [...document.querySelectorAll(selectors.join(","))].filter(
+      (element) => !element.closest(".services-flow")
+    );
 
     if (!("IntersectionObserver" in window)) {
       elements.forEach((element) => {
