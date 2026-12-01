@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowUpRight, Cpu } from "lucide-react";
 import "./styles.css";
@@ -12,6 +12,27 @@ function ServiciosApp() {
   const { lang, setLang, t, pick } = useLang(SERVICIOS_META);
   const scrollProgress = useScrollProgress();
   useReveal([lang]);
+
+  const flowRef = useRef(null);
+  useEffect(() => {
+    const el = flowRef.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      el.classList.add("services-flow--live");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          el.classList.add("services-flow--live");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="site-shell">
@@ -41,19 +62,20 @@ function ServiciosApp() {
               </p>
             </div>
 
-            <div className="service-grid">
+            <div className="service-grid services-flow" ref={flowRef}>
+              <div className="services-flow-line" aria-hidden="true">
+                <div className="services-flow-line-fill" />
+                <span className="services-flow-pulse" />
+              </div>
               {SERVICES.map((service) => {
                 const Icon = service.icon;
                 return (
-                  <article className="service-card interactive-card" key={service.number}>
-                    <div className="service-top">
-                      <span>{service.number}</span>
+                  <article className="service-card interactive-card services-flow-card" key={service.number}>
+                    <span className="services-flow-num">{service.number}</span>
+                    <div className="services-flow-node">
+                      <Icon size={25} strokeWidth={1.5} className="icon-float" />
                     </div>
-
-                    <div className="card-title">
-                      <Icon size={25} strokeWidth={1.5} className="card-icon" />
-                      <h3>{pick(service.title)}</h3>
-                    </div>
+                    <h3>{pick(service.title)}</h3>
                     <p className="service-lead">{pick(service.lead)}</p>
 
                     <a href="/contacto/" aria-label={`${t.consultAria} ${pick(service.title)}`} className="card-arrow">
