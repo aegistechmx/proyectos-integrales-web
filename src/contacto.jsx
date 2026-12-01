@@ -11,18 +11,45 @@ function ContactoApp() {
   const { lang, setLang, t } = useLang(CONTACTO_META);
   const scrollProgress = useScrollProgress();
   const [form, setForm] = useState({ nombre: "", empresa: "", contacto: "", mensaje: "" });
-  const [formSent, setFormSent] = useState(false);
+  const [formStatus, setFormStatus] = useState("idle"); // idle | sending | sent | error
 
-  const updateForm = (field) => (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
+  const updateForm = (field) => (e) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    if (formStatus !== "idle") setFormStatus("idle");
+  };
 
-  const submitForm = (e) => {
-    e.preventDefault();
+  const mailtoFallback = () => {
     const subject = encodeURIComponent(`${t.formSubject} - ${form.nombre}${form.empresa ? ` (${form.empresa})` : ""}`);
     const body = encodeURIComponent(
       `${t.formBodyLabels[0]}: ${form.nombre}\n${t.formBodyLabels[1]}: ${form.empresa}\n${t.formBodyLabels[2]}: ${form.contacto}\n\n${form.mensaje}`
     );
-    window.location.href = `mailto:proyectosintegralespv@gmail.com?subject=${subject}&body=${body}`;
-    setFormSent(true);
+    return `mailto:proyectosintegralespv@gmail.com?subject=${subject}&body=${body}`;
+  };
+
+  const submitForm = async (e) => {
+    e.preventDefault();
+    if (formStatus === "sending") return;
+    setFormStatus("sending");
+    const data = new FormData(e.target);
+    data.set("_subject", `${t.formSubject} - ${form.nombre}${form.empresa ? ` (${form.empresa})` : ""}`);
+    data.set("_replyto", form.contacto);
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/proyectosintegralespv@gmail.com", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+      const json = await res.json().catch(() => ({}));
+      const needsActivation = typeof json.message === "string" && /activation/i.test(json.message);
+      if (res.ok && (json.success !== "false" || needsActivation)) {
+        setFormStatus("sent");
+        setForm({ nombre: "", empresa: "", contacto: "", mensaje: "" });
+      } else {
+        setFormStatus("error");
+      }
+    } catch {
+      setFormStatus("error");
+    }
   };
 
   useReveal([lang]);
@@ -53,30 +80,39 @@ function ContactoApp() {
               {t.contactIntro}
             </p>
 
-            <form className="contact-form" onSubmit={submitForm}>
+            <form className="contact-form" action="https://formsubmit.co/proyectosintegralespv@gmail.com" method="POST" onSubmit={submitForm}>
+              <input type="hidden" name="_subject" value={t.formSubject} />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="text" name="_honey" className="form-honey" tabIndex={-1} autoComplete="off" />
               <div className="form-grid">
                 <label>
                   {t.formName}
-                  <input type="text" value={form.nombre} onChange={updateForm("nombre")} placeholder={t.formNamePh} required />
+                  <input type="text" name="Nombre" value={form.nombre} onChange={updateForm("nombre")} placeholder={t.formNamePh} required />
                 </label>
                 <label>
                   {t.formCompany}
-                  <input type="text" value={form.empresa} onChange={updateForm("empresa")} placeholder={t.formCompanyPh} />
+                  <input type="text" name="Empresa / Desarrollo" value={form.empresa} onChange={updateForm("empresa")} placeholder={t.formCompanyPh} />
                 </label>
                 <label>
                   {t.formContact}
-                  <input type="text" value={form.contacto} onChange={updateForm("contacto")} placeholder={t.formContactPh} required />
+                  <input type="text" name="Contacto" value={form.contacto} onChange={updateForm("contacto")} placeholder={t.formContactPh} required />
                 </label>
                 <label className="form-full">
                   {t.formMessage}
-                  <textarea value={form.mensaje} onChange={updateForm("mensaje")} rows={4} placeholder={t.formMessagePh} required />
+                  <textarea name="Mensaje" value={form.mensaje} onChange={updateForm("mensaje")} rows={4} placeholder={t.formMessagePh} required />
                 </label>
               </div>
-              <button className="button button-primary button-glow" type="submit">
-                <Send size={16} /> {t.formSubmit}
+              <button className="button button-primary button-glow" type="submit" disabled={formStatus === "sending"}>
+                <Send size={16} /> {formStatus === "sending" ? t.formSending : t.formSubmit}
               </button>
-              {formSent && (
+              {formStatus === "sent" && (
                 <p className="form-note">{t.formNote}</p>
+              )}
+              {formStatus === "error" && (
+                <p className="form-note form-note--error">
+                  {t.formError} <a href={mailtoFallback()}>{t.formErrorMailto}</a>
+                </p>
               )}
             </form>
 
