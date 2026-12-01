@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowUpRight, Cpu } from "lucide-react";
+import { Cpu } from "lucide-react";
 import "./styles.css";
 import { SERVICES } from "./i18n.js";
 import {
@@ -77,10 +77,6 @@ function ServiciosApp() {
                     </div>
                     <h3>{pick(service.title)}</h3>
                     <p className="service-lead">{pick(service.lead)}</p>
-
-                    <a href="/contacto/" aria-label={`${t.consultAria} ${pick(service.title)}`} className="card-arrow">
-                      <ArrowUpRight size={19} />
-                    </a>
                   </article>
                 );
               })}
