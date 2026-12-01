@@ -189,18 +189,6 @@ function App() {
           </div>
         </section>
 
-        {/* CONFIANZA */}
-        <section className="trust-section">
-          <div className="section-wrap">
-            <span className="section-kicker" style={{ justifyContent: "center" }}>{t.trustKicker}</span>
-            <div className="trust-names">
-              <span>NAUKA</span>
-              <span>MIKOH</span>
-            </div>
-            <p className="trust-note">{t.trustNote}</p>
-          </div>
-        </section>
-
       </main>
 
       <Footer t={t} page="home" />
