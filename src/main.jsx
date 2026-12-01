@@ -165,7 +165,7 @@ function App() {
                 <img className="brand-logo-item" src="/logos/schneider-electric.svg" alt="Schneider Electric" />
                 <img className="brand-logo-item" src="/logos/abb.svg" alt="ABB" />
                 <img className="brand-logo-item" src="/logos/nom.svg" alt="NOM" />
-                <img className="brand-logo-item" src="/logos/ance.png" alt="ANCE" />
+                <img className="brand-logo-item brand-logo-item--large" src="/logos/ance.png" alt="ANCE" />
                 <img className="brand-logo-item" src="/logos/nec.png" alt="NEC" />
                 <img className="brand-logo-item" src="/logos/nfpa.svg" alt="NFPA" />
                 <img className="brand-logo-item" src="/logos/industronic.png" alt="Industronic" />
@@ -176,7 +176,7 @@ function App() {
                 <img className="brand-logo-item" src="/logos/schneider-electric.svg" alt="" aria-hidden="true" />
                 <img className="brand-logo-item" src="/logos/abb.svg" alt="" aria-hidden="true" />
                 <img className="brand-logo-item" src="/logos/nom.svg" alt="" aria-hidden="true" />
-                <img className="brand-logo-item" src="/logos/ance.png" alt="" aria-hidden="true" />
+                <img className="brand-logo-item brand-logo-item--large" src="/logos/ance.png" alt="" aria-hidden="true" />
                 <img className="brand-logo-item" src="/logos/nec.png" alt="" aria-hidden="true" />
                 <img className="brand-logo-item" src="/logos/nfpa.svg" alt="" aria-hidden="true" />
                 <img className="brand-logo-item" src="/logos/industronic.png" alt="" aria-hidden="true" />
