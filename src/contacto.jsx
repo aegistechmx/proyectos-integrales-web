@@ -32,7 +32,7 @@ function ContactoApp() {
     setFormStatus("sending");
     const data = new FormData(e.target);
     data.set("_subject", `${t.formSubject} - ${form.nombre}${form.empresa ? ` (${form.empresa})` : ""}`);
-    data.set("_replyto", form.contacto);
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.contacto)) data.set("_replyto", form.contacto);
     try {
       const res = await fetch("https://formsubmit.co/ajax/proyectosintegralespv@gmail.com", {
         method: "POST",
