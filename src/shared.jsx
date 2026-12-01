@@ -191,16 +191,8 @@ export function Header({ lang, setLang, t, page }) {
 }
 
 export function Footer({ t, page }) {
-  const brandHref = page === "home" ? "#inicio" : "/";
   return (
     <footer className="footer">
-      <a className="brand footer-brand" href={brandHref}>
-        <img src="/logo-pi.png" alt="Proyectos Integrales" className="brand-logo" />
-        <span className="brand-name">
-          PROYECTOS<br />INTEGRALES
-        </span>
-      </a>
-
       <span className="footer-motto">
         {t.heroEyebrow}
       </span>
