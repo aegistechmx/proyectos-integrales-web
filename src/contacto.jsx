@@ -12,10 +12,12 @@ function ContactoApp() {
   const scrollProgress = useScrollProgress();
   const [form, setForm] = useState({ nombre: "", empresa: "", contacto: "", mensaje: "" });
   const [formStatus, setFormStatus] = useState("idle"); // idle | sending | sent | error
+  const [isRevision, setIsRevision] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("tema") === "revision") {
+      setIsRevision(true);
       setForm((prev) => (prev.mensaje ? prev : { ...prev, mensaje: t.reviewPrefill }));
     }
   }, []);
@@ -26,7 +28,7 @@ function ContactoApp() {
   };
 
   const mailtoFallback = () => {
-    const subject = encodeURIComponent(`${t.formSubject} - ${form.nombre}${form.empresa ? ` (${form.empresa})` : ""}`);
+    const subject = encodeURIComponent(`${isRevision ? t.reviewSubject : t.formSubject} - ${form.nombre}${form.empresa ? ` (${form.empresa})` : ""}`);
     const body = encodeURIComponent(
       `${t.formBodyLabels[0]}: ${form.nombre}\n${t.formBodyLabels[1]}: ${form.empresa}\n${t.formBodyLabels[2]}: ${form.contacto}\n\n${form.mensaje}`
     );
@@ -38,7 +40,7 @@ function ContactoApp() {
     if (formStatus === "sending") return;
     setFormStatus("sending");
     const data = new FormData(e.target);
-    data.set("_subject", `${t.formSubject} - ${form.nombre}${form.empresa ? ` (${form.empresa})` : ""}`);
+    data.set("_subject", `${isRevision ? t.reviewSubject : t.formSubject} - ${form.nombre}${form.empresa ? ` (${form.empresa})` : ""}`);
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.contacto)) data.set("_replyto", form.contacto);
     try {
       const res = await fetch("https://formsubmit.co/ajax/proyectosintegralespv@gmail.com", {
@@ -87,8 +89,12 @@ function ContactoApp() {
               {t.contactIntro}
             </p>
 
+            {isRevision && (
+              <p className="review-scope">{t.reviewScope}</p>
+            )}
+
             <form className="contact-form" action="https://formsubmit.co/proyectosintegralespv@gmail.com" method="POST" onSubmit={submitForm}>
-              <input type="hidden" name="_subject" value={t.formSubject} />
+              <input type="hidden" name="_subject" value={isRevision ? t.reviewSubject : t.formSubject} />
               <input type="hidden" name="_template" value="table" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="text" name="_honey" className="form-honey" tabIndex={-1} autoComplete="off" />
